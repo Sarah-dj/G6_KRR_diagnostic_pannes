@@ -1,0 +1,522 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.ece.fr/krr/g6/diagnostic.owl"
+         xmlns="http://www.ece.fr/krr/g6/diagnostic.owl#">
+
+<owl:Ontology rdf:about="http://www.ece.fr/krr/g6/diagnostic.owl">
+  <rdfs:comment xml:lang="fr">Projet KRR — groupe G6 (Mohamed JOURFI, Omar BOUCHENTOUF, Sarah DJEMOUAI, Aboubekrin MOHAMED SALEM). Ontologie du système expert de diagnostic des pannes informatiques : équipements, pannes, remèdes. Rendu de la séance 5.</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#aPourPanne">
+  <rdfs:domain rdf:resource="#Equipement"/>
+  <rdfs:range rdf:resource="#Panne"/>
+  <rdfs:comment xml:lang="fr">Relie un équipement à la panne diagnostiquée (prédicat Suspecte du prototype).</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#dependDe">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Equipement"/>
+  <rdfs:range rdf:resource="#Equipement"/>
+  <rdfs:comment xml:lang="fr">Rôle transitif : traduit la règle récursive D2 du prototype.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#connecteA">
+  <rdfs:subPropertyOf rdf:resource="#dependDe"/>
+  <rdfs:domain rdf:resource="#Equipement"/>
+  <rdfs:range rdf:resource="#Equipement"/>
+  <rdfs:comment xml:lang="fr">Lien réseau direct ; sous-rôle de dependDe (règle D1).</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aPourRemede">
+  <rdfs:domain rdf:resource="#Panne"/>
+  <rdfs:range rdf:resource="#Action"/>
+  <rdfs:comment xml:lang="fr">Relie une panne à son remède (table Remede du prototype).</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:Class rdf:about="#Equipement">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment xml:lang="fr">Tout objet du parc informatique.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Ordinateur">
+  <rdfs:subClassOf rdf:resource="#Equipement"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EquipementReseau">
+  <rdfs:subClassOf rdf:resource="#Equipement"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Routeur">
+  <rdfs:subClassOf rdf:resource="#EquipementReseau"/>
+  <owl:disjointWith rdf:resource="#Switch"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourPanne"/>
+      <owl:allValuesFrom rdf:resource="#PanneReseau"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Switch">
+  <rdfs:subClassOf rdf:resource="#EquipementReseau"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Peripherique">
+  <rdfs:subClassOf rdf:resource="#Equipement"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Imprimante">
+  <rdfs:subClassOf rdf:resource="#Peripherique"/>
+  <owl:disjointWith rdf:resource="#Tablette"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Tablette">
+  <rdfs:subClassOf rdf:resource="#Peripherique"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Panne">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Action"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Cause d'un dysfonctionnement (conclusion Suspecte du prototype de règles).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PanneAlimentation">
+  <rdfs:subClassOf rdf:resource="#Panne"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ChargeurDefectueux">
+  <rdfs:subClassOf rdf:resource="#PanneAlimentation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Remplacement"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règles A2 et A4.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#BatterieUsee">
+  <rdfs:subClassOf rdf:resource="#PanneAlimentation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Remplacement"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle A5.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#CircuitAlimInterne">
+  <rdfs:subClassOf rdf:resource="#PanneAlimentation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#AppelExterieur"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle A3.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PanneThermique">
+  <rdfs:subClassOf rdf:resource="#Panne"/>
+</owl:Class>
+
+<owl:Class rdf:about="#VentilateurDefaillant">
+  <rdfs:subClassOf rdf:resource="#PanneThermique"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Remplacement"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle B2.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Encrassement">
+  <rdfs:subClassOf rdf:resource="#PanneThermique"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Reglage"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle B3.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SurchargeProcesseur">
+  <rdfs:subClassOf rdf:resource="#PanneThermique"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Reglage"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle B4.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PanneReseau">
+  <rdfs:subClassOf rdf:resource="#Panne"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoupureFAI">
+  <rdfs:subClassOf rdf:resource="#PanneReseau"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#AppelExterieur"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle C2.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PiloteWifi">
+  <rdfs:subClassOf rdf:resource="#PanneReseau"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Reglage"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle C4.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SignalFaible">
+  <rdfs:subClassOf rdf:resource="#PanneReseau"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aPourRemede"/>
+      <owl:someValuesFrom rdf:resource="#Reglage"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment xml:lang="fr">Règle C5.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Action">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment xml:lang="fr">Remède à une panne (conclusion Recommande du prototype de règles).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Remplacement">
+  <rdfs:subClassOf rdf:resource="#Action"/>
+  <rdfs:comment xml:lang="fr">Remplacer une pièce : chargeur, batterie, ventilateur.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Reglage">
+  <rdfs:subClassOf rdf:resource="#Action"/>
+  <rdfs:comment xml:lang="fr">Intervention légère : nettoyage, fermeture d'applications, pilote, déplacement.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AppelExterieur">
+  <rdfs:subClassOf rdf:resource="#Action"/>
+  <rdfs:comment xml:lang="fr">Faire intervenir quelqu'un d'extérieur : technicien, fournisseur d'accès.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#EquipementEnPanne">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Equipement"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#aPourPanne"/>
+          <owl:someValuesFrom rdf:resource="#Panne"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="fr">Q1 — un équipement qui a au moins une panne.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#InterventionSurPlace">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Equipement"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#aPourPanne"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:unionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#PanneAlimentation"/>
+                <rdf:Description rdf:about="#PanneThermique"/>
+              </owl:unionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="fr">Un équipement dont une panne est matérielle (alimentation ou thermique).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PieceARemplacer">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Equipement"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#aPourPanne"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#aPourRemede"/>
+              <owl:someValuesFrom rdf:resource="#Remplacement"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="fr">Q2 — un équipement dont une panne se répare par un remplacement (étage recommandation, règle R1).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#BesoinIntervenant">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Equipement"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#aPourPanne"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#aPourRemede"/>
+              <owl:someValuesFrom rdf:resource="#AppelExterieur"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="fr">Q5 — un équipement qui demande un technicien ou le fournisseur d'accès.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#EquipementImpacte">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Equipement"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#dependDe"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Routeur"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#aPourPanne"/>
+                  <owl:someValuesFrom rdf:resource="#CoupureFAI"/>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="fr">Q4 — un équipement qui dépend, directement ou non, d'un routeur en coupure (règle D3).</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#routeur_salle1">
+  <rdf:type rdf:resource="#Routeur"/>
+  <aPourPanne rdf:resource="#panne_routeur1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#routeur_salle2">
+  <rdf:type rdf:resource="#Routeur"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#switch1">
+  <rdf:type rdf:resource="#Switch"/>
+  <connecteA rdf:resource="#routeur_salle1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc1">
+  <rdf:type rdf:resource="#ChargeurDefectueux"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc2">
+  <rdf:type rdf:resource="#CircuitAlimInterne"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc3_batterie">
+  <rdf:type rdf:resource="#BatterieUsee"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc3_ventilateur">
+  <rdf:type rdf:resource="#VentilateurDefaillant"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc4_encrassement">
+  <rdf:type rdf:resource="#Encrassement"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc4_surcharge">
+  <rdf:type rdf:resource="#SurchargeProcesseur"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_pc7">
+  <rdf:type rdf:resource="#ChargeurDefectueux"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc1">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <aPourPanne rdf:resource="#panne_pc1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc2">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <aPourPanne rdf:resource="#panne_pc2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc3">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <aPourPanne rdf:resource="#panne_pc3_batterie"/>
+  <aPourPanne rdf:resource="#panne_pc3_ventilateur"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc4">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <aPourPanne rdf:resource="#panne_pc4_encrassement"/>
+  <aPourPanne rdf:resource="#panne_pc4_surcharge"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc5">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <connecteA rdf:resource="#routeur_salle1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc6">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <connecteA rdf:resource="#routeur_salle1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pc7">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <aPourPanne rdf:resource="#panne_pc7"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_routeur1">
+  <rdf:type rdf:resource="#CoupureFAI"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#imprimante1">
+  <rdf:type rdf:resource="#Imprimante"/>
+  <connecteA rdf:resource="#switch1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_portable1">
+  <rdf:type rdf:resource="#PiloteWifi"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#portable1">
+  <rdf:type rdf:resource="#Ordinateur"/>
+  <connecteA rdf:resource="#routeur_salle2"/>
+  <aPourPanne rdf:resource="#panne_portable1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#panne_tablette1">
+  <rdf:type rdf:resource="#SignalFaible"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tablette1">
+  <rdf:type rdf:resource="#Tablette"/>
+  <connecteA rdf:resource="#routeur_salle2"/>
+  <aPourPanne rdf:resource="#panne_tablette1"/>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#routeur_salle1"/>
+    <rdf:Description rdf:about="#routeur_salle2"/>
+    <rdf:Description rdf:about="#switch1"/>
+    <rdf:Description rdf:about="#panne_pc1"/>
+    <rdf:Description rdf:about="#panne_pc2"/>
+    <rdf:Description rdf:about="#panne_pc3_batterie"/>
+    <rdf:Description rdf:about="#panne_pc3_ventilateur"/>
+    <rdf:Description rdf:about="#panne_pc4_encrassement"/>
+    <rdf:Description rdf:about="#panne_pc4_surcharge"/>
+    <rdf:Description rdf:about="#panne_pc7"/>
+    <rdf:Description rdf:about="#pc1"/>
+    <rdf:Description rdf:about="#pc2"/>
+    <rdf:Description rdf:about="#pc3"/>
+    <rdf:Description rdf:about="#pc4"/>
+    <rdf:Description rdf:about="#pc5"/>
+    <rdf:Description rdf:about="#pc6"/>
+    <rdf:Description rdf:about="#pc7"/>
+    <rdf:Description rdf:about="#panne_routeur1"/>
+    <rdf:Description rdf:about="#imprimante1"/>
+    <rdf:Description rdf:about="#panne_portable1"/>
+    <rdf:Description rdf:about="#portable1"/>
+    <rdf:Description rdf:about="#panne_tablette1"/>
+    <rdf:Description rdf:about="#tablette1"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Remplacement"/>
+    <rdf:Description rdf:about="#Reglage"/>
+    <rdf:Description rdf:about="#AppelExterieur"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CoupureFAI"/>
+    <rdf:Description rdf:about="#PiloteWifi"/>
+    <rdf:Description rdf:about="#SignalFaible"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#VentilateurDefaillant"/>
+    <rdf:Description rdf:about="#Encrassement"/>
+    <rdf:Description rdf:about="#SurchargeProcesseur"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ChargeurDefectueux"/>
+    <rdf:Description rdf:about="#BatterieUsee"/>
+    <rdf:Description rdf:about="#CircuitAlimInterne"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#PanneAlimentation"/>
+    <rdf:Description rdf:about="#PanneThermique"/>
+    <rdf:Description rdf:about="#PanneReseau"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Ordinateur"/>
+    <rdf:Description rdf:about="#EquipementReseau"/>
+    <rdf:Description rdf:about="#Peripherique"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Equipement"/>
+    <rdf:Description rdf:about="#Panne"/>
+    <rdf:Description rdf:about="#Action"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

@@ -1,0 +1,312 @@
+@prefix ex: <http://www.ece.fr/krr/g6/diagnostic.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.ece.fr/krr/g6/diagnostic.owl> a owl:Ontology ;
+    rdfs:comment "Projet KRR — groupe G6 (Mohamed JOURFI, Omar BOUCHENTOUF, Sarah DJEMOUAI, Aboubekrin MOHAMED SALEM). Ontologie du système expert de diagnostic des pannes informatiques : équipements, pannes, remèdes. Rendu de la séance 5."@fr .
+
+ex:BesoinIntervenant a owl:Class ;
+    rdfs:comment "Q5 — un équipement qui demande un technicien ou le fournisseur d'accès."@fr ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ex:Equipement [ a owl:Restriction ;
+                        owl:onProperty ex:aPourPanne ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty ex:aPourRemede ;
+                                owl:someValuesFrom ex:AppelExterieur ] ] ) ] .
+
+ex:EquipementEnPanne a owl:Class ;
+    rdfs:comment "Q1 — un équipement qui a au moins une panne."@fr ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ex:Equipement [ a owl:Restriction ;
+                        owl:onProperty ex:aPourPanne ;
+                        owl:someValuesFrom ex:Panne ] ) ] .
+
+ex:EquipementImpacte a owl:Class ;
+    rdfs:comment "Q4 — un équipement qui dépend, directement ou non, d'un routeur en coupure (règle D3)."@fr ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ex:Equipement [ a owl:Restriction ;
+                        owl:onProperty ex:dependDe ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( ex:Routeur [ a owl:Restriction ;
+                                            owl:onProperty ex:aPourPanne ;
+                                            owl:someValuesFrom ex:CoupureFAI ] ) ] ] ) ] .
+
+ex:InterventionSurPlace a owl:Class ;
+    rdfs:comment "Un équipement dont une panne est matérielle (alimentation ou thermique)."@fr ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ex:Equipement [ a owl:Restriction ;
+                        owl:onProperty ex:aPourPanne ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:unionOf ( ex:PanneAlimentation ex:PanneThermique ) ] ] ) ] .
+
+ex:PieceARemplacer a owl:Class ;
+    rdfs:comment "Q2 — un équipement dont une panne se répare par un remplacement (étage recommandation, règle R1)."@fr ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ex:Equipement [ a owl:Restriction ;
+                        owl:onProperty ex:aPourPanne ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty ex:aPourRemede ;
+                                owl:someValuesFrom ex:Remplacement ] ] ) ] .
+
+ex:connecteA a owl:ObjectProperty ;
+    rdfs:comment "Lien réseau direct ; sous-rôle de dependDe (règle D1)."@fr ;
+    rdfs:domain ex:Equipement ;
+    rdfs:range ex:Equipement ;
+    rdfs:subPropertyOf ex:dependDe .
+
+ex:Imprimante a owl:Class ;
+    rdfs:subClassOf ex:Peripherique ;
+    owl:disjointWith ex:Tablette .
+
+ex:imprimante1 a ex:Imprimante,
+        owl:NamedIndividual ;
+    ex:connecteA ex:switch1 .
+
+ex:pc1 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_pc1 .
+
+ex:pc2 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_pc2 .
+
+ex:pc3 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_pc3_batterie,
+        ex:panne_pc3_ventilateur .
+
+ex:pc4 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_pc4_encrassement,
+        ex:panne_pc4_surcharge .
+
+ex:pc5 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:connecteA ex:routeur_salle1 .
+
+ex:pc6 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:connecteA ex:routeur_salle1 .
+
+ex:pc7 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_pc7 .
+
+ex:portable1 a ex:Ordinateur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_portable1 ;
+    ex:connecteA ex:routeur_salle2 .
+
+ex:tablette1 a ex:Tablette,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_tablette1 ;
+    ex:connecteA ex:routeur_salle2 .
+
+ex:BatterieUsee a owl:Class ;
+    rdfs:comment "Règle A5."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Remplacement ],
+        ex:PanneAlimentation .
+
+ex:CircuitAlimInterne a owl:Class ;
+    rdfs:comment "Règle A3."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:AppelExterieur ],
+        ex:PanneAlimentation .
+
+ex:Encrassement a owl:Class ;
+    rdfs:comment "Règle B3."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Reglage ],
+        ex:PanneThermique .
+
+ex:PiloteWifi a owl:Class ;
+    rdfs:comment "Règle C4."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Reglage ],
+        ex:PanneReseau .
+
+ex:SignalFaible a owl:Class ;
+    rdfs:comment "Règle C5."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Reglage ],
+        ex:PanneReseau .
+
+ex:SurchargeProcesseur a owl:Class ;
+    rdfs:comment "Règle B4."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Reglage ],
+        ex:PanneThermique .
+
+ex:Switch a owl:Class ;
+    rdfs:subClassOf ex:EquipementReseau .
+
+ex:Tablette a owl:Class ;
+    rdfs:subClassOf ex:Peripherique .
+
+ex:VentilateurDefaillant a owl:Class ;
+    rdfs:comment "Règle B2."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Remplacement ],
+        ex:PanneThermique .
+
+ex:dependDe a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:comment "Rôle transitif : traduit la règle récursive D2 du prototype."@fr ;
+    rdfs:domain ex:Equipement ;
+    rdfs:range ex:Equipement .
+
+ex:panne_pc1 a ex:ChargeurDefectueux,
+        owl:NamedIndividual .
+
+ex:panne_pc2 a ex:CircuitAlimInterne,
+        owl:NamedIndividual .
+
+ex:panne_pc3_batterie a ex:BatterieUsee,
+        owl:NamedIndividual .
+
+ex:panne_pc3_ventilateur a ex:VentilateurDefaillant,
+        owl:NamedIndividual .
+
+ex:panne_pc4_encrassement a ex:Encrassement,
+        owl:NamedIndividual .
+
+ex:panne_pc4_surcharge a ex:SurchargeProcesseur,
+        owl:NamedIndividual .
+
+ex:panne_pc7 a ex:ChargeurDefectueux,
+        owl:NamedIndividual .
+
+ex:panne_portable1 a ex:PiloteWifi,
+        owl:NamedIndividual .
+
+ex:panne_routeur1 a ex:CoupureFAI,
+        owl:NamedIndividual .
+
+ex:panne_tablette1 a ex:SignalFaible,
+        owl:NamedIndividual .
+
+ex:switch1 a ex:Switch,
+        owl:NamedIndividual ;
+    ex:connecteA ex:routeur_salle1 .
+
+ex:ChargeurDefectueux a owl:Class ;
+    rdfs:comment "Règles A2 et A4."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Remplacement ],
+        ex:PanneAlimentation .
+
+ex:CoupureFAI a owl:Class ;
+    rdfs:comment "Règle C2."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:AppelExterieur ],
+        ex:PanneReseau .
+
+ex:EquipementReseau a owl:Class ;
+    rdfs:subClassOf ex:Equipement .
+
+ex:Peripherique a owl:Class ;
+    rdfs:subClassOf ex:Equipement .
+
+ex:Routeur a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ex:PanneReseau ;
+            owl:onProperty ex:aPourPanne ],
+        ex:EquipementReseau ;
+    owl:disjointWith ex:Switch .
+
+ex:routeur_salle2 a ex:Routeur,
+        owl:NamedIndividual .
+
+ex:AppelExterieur a owl:Class ;
+    rdfs:comment "Faire intervenir quelqu'un d'extérieur : technicien, fournisseur d'accès."@fr ;
+    rdfs:subClassOf ex:Action .
+
+ex:routeur_salle1 a ex:Routeur,
+        owl:NamedIndividual ;
+    ex:aPourPanne ex:panne_routeur1 .
+
+ex:PanneAlimentation a owl:Class ;
+    rdfs:subClassOf ex:Panne .
+
+ex:PanneReseau a owl:Class ;
+    rdfs:subClassOf ex:Panne .
+
+ex:PanneThermique a owl:Class ;
+    rdfs:subClassOf ex:Panne .
+
+ex:Reglage a owl:Class ;
+    rdfs:comment "Intervention légère : nettoyage, fermeture d'applications, pilote, déplacement."@fr ;
+    rdfs:subClassOf ex:Action .
+
+ex:Remplacement a owl:Class ;
+    rdfs:comment "Remplacer une pièce : chargeur, batterie, ventilateur."@fr ;
+    rdfs:subClassOf ex:Action .
+
+ex:Action a owl:Class ;
+    rdfs:comment "Remède à une panne (conclusion Recommande du prototype de règles)."@fr ;
+    rdfs:subClassOf owl:Thing .
+
+ex:aPourPanne a owl:ObjectProperty ;
+    rdfs:comment "Relie un équipement à la panne diagnostiquée (prédicat Suspecte du prototype)."@fr ;
+    rdfs:domain ex:Equipement ;
+    rdfs:range ex:Panne .
+
+ex:Panne a owl:Class ;
+    rdfs:comment "Cause d'un dysfonctionnement (conclusion Suspecte du prototype de règles)."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ex:aPourRemede ;
+            owl:someValuesFrom ex:Action ],
+        owl:Thing .
+
+ex:Ordinateur a owl:Class ;
+    rdfs:subClassOf ex:Equipement .
+
+ex:aPourRemede a owl:ObjectProperty ;
+    rdfs:comment "Relie une panne à son remède (table Remede du prototype)."@fr ;
+    rdfs:domain ex:Panne ;
+    rdfs:range ex:Action .
+
+ex:Equipement a owl:Class ;
+    rdfs:comment "Tout objet du parc informatique."@fr ;
+    rdfs:subClassOf owl:Thing .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:VentilateurDefaillant ex:Encrassement ex:SurchargeProcesseur ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Ordinateur ex:EquipementReseau ex:Peripherique ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Equipement ex:Panne ex:Action ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:ChargeurDefectueux ex:BatterieUsee ex:CircuitAlimInterne ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Remplacement ex:Reglage ex:AppelExterieur ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:PanneAlimentation ex:PanneThermique ex:PanneReseau ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ex:routeur_salle1 ex:routeur_salle2 ex:switch1 ex:panne_pc1 ex:panne_pc2 ex:panne_pc3_batterie ex:panne_pc3_ventilateur ex:panne_pc4_encrassement ex:panne_pc4_surcharge ex:panne_pc7 ex:pc1 ex:pc2 ex:pc3 ex:pc4 ex:pc5 ex:pc6 ex:pc7 ex:panne_routeur1 ex:imprimante1 ex:panne_portable1 ex:portable1 ex:panne_tablette1 ex:tablette1 ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:CoupureFAI ex:PiloteWifi ex:SignalFaible ) .
+
