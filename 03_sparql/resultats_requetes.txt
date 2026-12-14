@@ -1,0 +1,38 @@
+Graphe sans inférence : 383 triplets
+Graphe RDFS : 744 triplets
+Graphe OWL RL : 1267 triplets
+
+======================================================================
+01_pannes_thermiques.rq — Démonstration de l'inférence : toutes les pannes thermiques (classe mère)
+======================================================================
+  [sans inférence] 0 ligne(s)
+  [RDFS] 3 ligne(s) : panne_pc3_ventilateur | pc3 ; panne_pc4_encrassement | pc4 ; panne_pc4_surcharge | pc4
+  [OWL RL] 3 ligne(s) : panne_pc3_ventilateur | pc3 ; panne_pc4_encrassement | pc4 ; panne_pc4_surcharge | pc4
+
+======================================================================
+02_Q1_equipements_en_panne.rq — Q1 — Quels équipements sont en panne, et de quelle famille de panne ?
+======================================================================
+  [sans inférence] 0 ligne(s)
+  [RDFS] 19 ligne(s) : pc1 | ChargeurDefectueux ; pc1 | PanneAlimentation ; pc2 | CircuitAlimInterne ; pc2 | PanneAlimentation ; pc3 | BatterieUsee ; pc3 | PanneAlimentation ; pc3 | PanneThermique ; pc3 | VentilateurDefaillant ; pc4 | Encrassement ; pc4 | PanneThermique ; pc4 | SurchargeProcesseur ; pc7 | ChargeurDefectueux ; pc7 | PanneAlimentation ; portable1 | PanneReseau ; portable1 | PiloteWifi ; routeur_salle1 | CoupureFAI ; routeur_salle1 | PanneReseau ; tablette1 | PanneReseau ; tablette1 | SignalFaible
+  [OWL RL] 19 ligne(s) : pc1 | ChargeurDefectueux ; pc1 | PanneAlimentation ; pc2 | CircuitAlimInterne ; pc2 | PanneAlimentation ; pc3 | BatterieUsee ; pc3 | PanneAlimentation ; pc3 | PanneThermique ; pc3 | VentilateurDefaillant ; pc4 | Encrassement ; pc4 | PanneThermique ; pc4 | SurchargeProcesseur ; pc7 | ChargeurDefectueux ; pc7 | PanneAlimentation ; portable1 | PanneReseau ; portable1 | PiloteWifi ; routeur_salle1 | CoupureFAI ; routeur_salle1 | PanneReseau ; tablette1 | PanneReseau ; tablette1 | SignalFaible
+
+======================================================================
+03_Q3_intervention_sur_place.rq — Q3 — Quels équipements demandent une intervention sur place (panne d'alimentation ou thermique) ?
+======================================================================
+  [sans inférence] 0 ligne(s)
+  [RDFS] 5 ligne(s) : pc1 ; pc2 ; pc3 ; pc4 ; pc7
+  [OWL RL] 5 ligne(s) : pc1 ; pc2 ; pc3 ; pc4 ; pc7
+
+======================================================================
+04_Q4_equipements_impactes.rq — Q4 — Quels équipements dépendent d'un routeur en coupure du fournisseur ?
+======================================================================
+  [sans inférence] 0 ligne(s)
+  [RDFS] 3 ligne(s) : pc5 | routeur_salle1 ; pc6 | routeur_salle1 ; switch1 | routeur_salle1
+  [OWL RL] 4 ligne(s) : imprimante1 | routeur_salle1 ; pc5 | routeur_salle1 ; pc6 | routeur_salle1 ; switch1 | routeur_salle1
+
+======================================================================
+05_pannes_par_famille.rq — Nombre de pannes par famille (agrégation)
+======================================================================
+  [sans inférence] 0 ligne(s)
+  [RDFS] 3 ligne(s) : PanneAlimentation | 4 ; PanneReseau | 3 ; PanneThermique | 3
+  [OWL RL] 3 ligne(s) : PanneAlimentation | 4 ; PanneReseau | 3 ; PanneThermique | 3
