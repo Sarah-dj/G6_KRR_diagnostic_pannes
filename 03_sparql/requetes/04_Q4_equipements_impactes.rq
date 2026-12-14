@@ -1,0 +1,9 @@
+# Q4 — Quels équipements dépendent d'un routeur en coupure du fournisseur ?
+# Sans inférence : 0. RDFS : 3 (connecteA ⊑ dependDe). OWL RL : 4 (+ imprimante1, transitivité).
+PREFIX ex:  <http://www.ece.fr/krr/g6/diagnostic.owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?equipement ?routeur WHERE {
+  ?equipement ex:dependDe ?routeur .
+  ?routeur ex:aPourPanne ?panne .
+  ?panne rdf:type ex:CoupureFAI .
+}

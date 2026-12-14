@@ -1,0 +1,8 @@
+# Démonstration de l'inférence : toutes les pannes thermiques (classe mère)
+# Sans inférence : 0 ligne. Avec RDFS : 3 lignes.
+PREFIX ex:  <http://www.ece.fr/krr/g6/diagnostic.owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?panne ?equipement WHERE {
+  ?panne rdf:type ex:PanneThermique .
+  OPTIONAL { ?equipement ex:aPourPanne ?panne . }
+}

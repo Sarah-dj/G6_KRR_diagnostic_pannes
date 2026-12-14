@@ -1,0 +1,7 @@
+# Q3 — Quels équipements demandent une intervention sur place (panne d'alimentation ou thermique) ?
+PREFIX ex:  <http://www.ece.fr/krr/g6/diagnostic.owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?equipement WHERE {
+  ?equipement ex:aPourPanne ?panne .
+  { ?panne rdf:type ex:PanneAlimentation } UNION { ?panne rdf:type ex:PanneThermique }
+}

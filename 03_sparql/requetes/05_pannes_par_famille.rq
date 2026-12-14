@@ -1,0 +1,10 @@
+# Nombre de pannes par famille (agrégation)
+PREFIX ex:   <http://www.ece.fr/krr/g6/diagnostic.owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?famille (COUNT(DISTINCT ?panne) AS ?nb) WHERE {
+  ?panne rdf:type ?famille .
+  ?famille rdfs:subClassOf ex:Panne .
+  FILTER (?famille IN (ex:PanneAlimentation, ex:PanneThermique, ex:PanneReseau))
+}
+GROUP BY ?famille

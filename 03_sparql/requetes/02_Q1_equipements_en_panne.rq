@@ -1,0 +1,10 @@
+# Q1 — Quels équipements sont en panne, et de quelle famille de panne ?
+PREFIX ex:   <http://www.ece.fr/krr/g6/diagnostic.owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?equipement ?famille WHERE {
+  ?equipement ex:aPourPanne ?panne .
+  ?panne rdf:type ?famille .
+  ?famille rdfs:subClassOf ex:Panne .
+  FILTER (?famille != ex:Panne)
+}
