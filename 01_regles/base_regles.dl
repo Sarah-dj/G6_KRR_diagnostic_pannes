@@ -1,0 +1,55 @@
+% Projet G6 — base de règles en Datalog (notation du cours : Tete :- Corps.)
+
+% A1
+Suspecte(X, probleme_alimentation) :- Ordinateur(X), AppuiSansReaction(X), VoyantAlimEteint(X).
+
+% A2
+Suspecte(X, chargeur_defectueux) :- Suspecte(X, probleme_alimentation), PriseTesteeOK(X), VoyantChargeurEteint(X).
+
+% A3
+Suspecte(X, circuit_alim_interne) :- Suspecte(X, probleme_alimentation), VoyantChargeurAllume(X).
+
+% A4
+Suspecte(X, chargeur_defectueux) :- Ordinateur(X), TemperatureChargeur(X, T), T >= 60, CoupuresChargeParHeure(X, N), N >= 3.
+
+% A5
+Suspecte(X, batterie_usee) :- Ordinateur(X), FonctionneSurSecteur(X), AutonomieMinutes(X, M), M < 15.
+
+% B1
+Suspecte(X, surchauffe) :- Ordinateur(X), TemperatureCPU(X, T), T >= 90.
+
+% B2
+Suspecte(X, ventilateur_defaillant) :- Suspecte(X, surchauffe), VentilateurRPM(X, 0).
+
+% B3
+Suspecte(X, encrassement) :- Suspecte(X, surchauffe), VentilateurRPM(X, V), V >= 4000, PoussiereVisible(X).
+
+% B4
+Suspecte(X, surcharge_processeur) :- Suspecte(X, surchauffe), UsageCPU(X, U), U >= 90.
+
+% C1
+Suspecte(R, panne_acces_internet) :- Routeur(R), ConnecteA(A, R), ConnecteA(B, R), A != B, PingEchoue(A), PingEchoue(B).
+
+% C2
+Suspecte(R, coupure_fai) :- Suspecte(R, panne_acces_internet), VoyantInternetRouge(R).
+
+% C3
+Suspecte(A, config_reseau_locale) :- ConnecteA(A, R), PingEchoue(A), ConnecteA(B, R), PingReussi(B).
+
+% C4
+Suspecte(A, pilote_wifi) :- Suspecte(A, config_reseau_locale), ErreurCarteReseau(A).
+
+% C5
+Suspecte(A, signal_faible) :- SignalWifiDBm(A, S), S <= -75, DeconnexionsParHeure(A, N), N >= 3.
+
+% D1
+DependDe(X, Y) :- ConnecteA(X, Y).
+
+% D2
+DependDe(X, Z) :- ConnecteA(X, Y), DependDe(Y, Z).
+
+% D3
+Impacte(A, R) :- DependDe(A, R), Suspecte(R, coupure_fai).
+
+% R1
+Recommande(X, Act) :- Suspecte(X, C), Remede(C, Act).

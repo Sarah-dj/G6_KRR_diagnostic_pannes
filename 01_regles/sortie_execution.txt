@@ -1,0 +1,164 @@
+==============================================================================
+CHAÎNAGE AVANT — 49 faits de départ, 18 règles
+==============================================================================
+
+--- Itération 1 ---
+Déduit : ('Suspecte', 'pc1', 'probleme_alimentation') — par A1, à partir de [('Ordinateur', 'pc1'), ('AppuiSansReaction', 'pc1'), ('VoyantAlimEteint', 'pc1')]
+Déduit : ('Suspecte', 'pc2', 'probleme_alimentation') — par A1, à partir de [('Ordinateur', 'pc2'), ('AppuiSansReaction', 'pc2'), ('VoyantAlimEteint', 'pc2')]
+Déduit : ('Suspecte', 'pc7', 'chargeur_defectueux') — par A4, à partir de [('Ordinateur', 'pc7'), ('TemperatureChargeur', 'pc7', 68), ('CoupuresChargeParHeure', 'pc7', 4)]
+Déduit : ('Suspecte', 'pc3', 'batterie_usee') — par A5, à partir de [('Ordinateur', 'pc3'), ('FonctionneSurSecteur', 'pc3'), ('AutonomieMinutes', 'pc3', 8)]
+Déduit : ('Suspecte', 'pc3', 'surchauffe') — par B1, à partir de [('Ordinateur', 'pc3'), ('TemperatureCPU', 'pc3', 95)]
+Déduit : ('Suspecte', 'pc4', 'surchauffe') — par B1, à partir de [('Ordinateur', 'pc4'), ('TemperatureCPU', 'pc4', 92)]
+Déduit : ('Suspecte', 'routeur_salle1', 'panne_acces_internet') — par C1, à partir de [('Routeur', 'routeur_salle1'), ('ConnecteA', 'pc5', 'routeur_salle1'), ('ConnecteA', 'pc6', 'routeur_salle1'), ('PingEchoue', 'pc5'), ('PingEchoue', 'pc6')]
+Déduit : ('Suspecte', 'portable1', 'config_reseau_locale') — par C3, à partir de [('ConnecteA', 'portable1', 'routeur_salle2'), ('PingEchoue', 'portable1'), ('ConnecteA', 'tablette1', 'routeur_salle2'), ('PingReussi', 'tablette1')]
+Déduit : ('Suspecte', 'tablette1', 'signal_faible') — par C5, à partir de [('SignalWifiDBm', 'tablette1', -82), ('DeconnexionsParHeure', 'tablette1', 4)]
+Déduit : ('DependDe', 'imprimante1', 'switch1') — par D1, à partir de [('ConnecteA', 'imprimante1', 'switch1')]
+Déduit : ('DependDe', 'pc5', 'routeur_salle1') — par D1, à partir de [('ConnecteA', 'pc5', 'routeur_salle1')]
+Déduit : ('DependDe', 'pc6', 'routeur_salle1') — par D1, à partir de [('ConnecteA', 'pc6', 'routeur_salle1')]
+Déduit : ('DependDe', 'portable1', 'routeur_salle2') — par D1, à partir de [('ConnecteA', 'portable1', 'routeur_salle2')]
+Déduit : ('DependDe', 'switch1', 'routeur_salle1') — par D1, à partir de [('ConnecteA', 'switch1', 'routeur_salle1')]
+Déduit : ('DependDe', 'tablette1', 'routeur_salle2') — par D1, à partir de [('ConnecteA', 'tablette1', 'routeur_salle2')]
+
+--- Itération 2 ---
+Déduit : ('Suspecte', 'pc1', 'chargeur_defectueux') — par A2, à partir de [('Suspecte', 'pc1', 'probleme_alimentation'), ('PriseTesteeOK', 'pc1'), ('VoyantChargeurEteint', 'pc1')]
+Déduit : ('Suspecte', 'pc2', 'circuit_alim_interne') — par A3, à partir de [('Suspecte', 'pc2', 'probleme_alimentation'), ('VoyantChargeurAllume', 'pc2')]
+Déduit : ('Suspecte', 'pc3', 'ventilateur_defaillant') — par B2, à partir de [('Suspecte', 'pc3', 'surchauffe'), ('VentilateurRPM', 'pc3', 0)]
+Déduit : ('Suspecte', 'pc4', 'encrassement') — par B3, à partir de [('Suspecte', 'pc4', 'surchauffe'), ('VentilateurRPM', 'pc4', 4800), ('PoussiereVisible', 'pc4')]
+Déduit : ('Suspecte', 'pc4', 'surcharge_processeur') — par B4, à partir de [('Suspecte', 'pc4', 'surchauffe'), ('UsageCPU', 'pc4', 97)]
+Déduit : ('Suspecte', 'routeur_salle1', 'coupure_fai') — par C2, à partir de [('Suspecte', 'routeur_salle1', 'panne_acces_internet'), ('VoyantInternetRouge', 'routeur_salle1')]
+Déduit : ('Suspecte', 'portable1', 'pilote_wifi') — par C4, à partir de [('Suspecte', 'portable1', 'config_reseau_locale'), ('ErreurCarteReseau', 'portable1')]
+Déduit : ('DependDe', 'imprimante1', 'routeur_salle1') — par D2, à partir de [('ConnecteA', 'imprimante1', 'switch1'), ('DependDe', 'switch1', 'routeur_salle1')]
+Déduit : ('Recommande', 'pc3', 'remplacer_batterie') — par R1, à partir de [('Suspecte', 'pc3', 'batterie_usee'), ('Remede', 'batterie_usee', 'remplacer_batterie')]
+Déduit : ('Recommande', 'pc7', 'remplacer_chargeur') — par R1, à partir de [('Suspecte', 'pc7', 'chargeur_defectueux'), ('Remede', 'chargeur_defectueux', 'remplacer_chargeur')]
+Déduit : ('Recommande', 'tablette1', 'rapprocher_du_routeur') — par R1, à partir de [('Suspecte', 'tablette1', 'signal_faible'), ('Remede', 'signal_faible', 'rapprocher_du_routeur')]
+
+--- Itération 3 ---
+Déduit : ('Impacte', 'imprimante1', 'routeur_salle1') — par D3, à partir de [('DependDe', 'imprimante1', 'routeur_salle1'), ('Suspecte', 'routeur_salle1', 'coupure_fai')]
+Déduit : ('Impacte', 'pc5', 'routeur_salle1') — par D3, à partir de [('DependDe', 'pc5', 'routeur_salle1'), ('Suspecte', 'routeur_salle1', 'coupure_fai')]
+Déduit : ('Impacte', 'pc6', 'routeur_salle1') — par D3, à partir de [('DependDe', 'pc6', 'routeur_salle1'), ('Suspecte', 'routeur_salle1', 'coupure_fai')]
+Déduit : ('Impacte', 'switch1', 'routeur_salle1') — par D3, à partir de [('DependDe', 'switch1', 'routeur_salle1'), ('Suspecte', 'routeur_salle1', 'coupure_fai')]
+Déduit : ('Recommande', 'pc1', 'remplacer_chargeur') — par R1, à partir de [('Suspecte', 'pc1', 'chargeur_defectueux'), ('Remede', 'chargeur_defectueux', 'remplacer_chargeur')]
+Déduit : ('Recommande', 'pc2', 'intervention_technicien') — par R1, à partir de [('Suspecte', 'pc2', 'circuit_alim_interne'), ('Remede', 'circuit_alim_interne', 'intervention_technicien')]
+Déduit : ('Recommande', 'pc3', 'remplacer_ventilateur') — par R1, à partir de [('Suspecte', 'pc3', 'ventilateur_defaillant'), ('Remede', 'ventilateur_defaillant', 'remplacer_ventilateur')]
+Déduit : ('Recommande', 'pc4', 'nettoyer_aerations') — par R1, à partir de [('Suspecte', 'pc4', 'encrassement'), ('Remede', 'encrassement', 'nettoyer_aerations')]
+Déduit : ('Recommande', 'pc4', 'fermer_applications_gourmandes') — par R1, à partir de [('Suspecte', 'pc4', 'surcharge_processeur'), ('Remede', 'surcharge_processeur', 'fermer_applications_gourmandes')]
+Déduit : ('Recommande', 'portable1', 'mettre_a_jour_pilote_wifi') — par R1, à partir de [('Suspecte', 'portable1', 'pilote_wifi'), ('Remede', 'pilote_wifi', 'mettre_a_jour_pilote_wifi')]
+Déduit : ('Recommande', 'routeur_salle1', 'contacter_fai') — par R1, à partir de [('Suspecte', 'routeur_salle1', 'coupure_fai'), ('Remede', 'coupure_fai', 'contacter_fai')]
+
+Itération 4 : aucun fait nouveau — point fixe atteint.
+
+Total : 49 faits de départ + 37 faits déduits = 86 faits, en 3 itérations utiles.
+
+==============================================================================
+Q1 — Cause probable de la panne de chaque appareil
+==============================================================================
+   ('Suspecte', 'pc1', 'chargeur_defectueux')
+   ('Suspecte', 'pc1', 'probleme_alimentation')
+   ('Suspecte', 'pc2', 'circuit_alim_interne')
+   ('Suspecte', 'pc2', 'probleme_alimentation')
+   ('Suspecte', 'pc3', 'batterie_usee')
+   ('Suspecte', 'pc3', 'surchauffe')
+   ('Suspecte', 'pc3', 'ventilateur_defaillant')
+   ('Suspecte', 'pc4', 'encrassement')
+   ('Suspecte', 'pc4', 'surcharge_processeur')
+   ('Suspecte', 'pc4', 'surchauffe')
+   ('Suspecte', 'pc7', 'chargeur_defectueux')
+   ('Suspecte', 'portable1', 'config_reseau_locale')
+   ('Suspecte', 'portable1', 'pilote_wifi')
+   ('Suspecte', 'routeur_salle1', 'coupure_fai')
+   ('Suspecte', 'routeur_salle1', 'panne_acces_internet')
+   ('Suspecte', 'tablette1', 'signal_faible')
+
+==============================================================================
+Q2 — Actions recommandées
+==============================================================================
+   ('Recommande', 'pc1', 'remplacer_chargeur')
+   ('Recommande', 'pc2', 'intervention_technicien')
+   ('Recommande', 'pc3', 'remplacer_batterie')
+   ('Recommande', 'pc3', 'remplacer_ventilateur')
+   ('Recommande', 'pc4', 'fermer_applications_gourmandes')
+   ('Recommande', 'pc4', 'nettoyer_aerations')
+   ('Recommande', 'pc7', 'remplacer_chargeur')
+   ('Recommande', 'portable1', 'mettre_a_jour_pilote_wifi')
+   ('Recommande', 'routeur_salle1', 'contacter_fai')
+   ('Recommande', 'tablette1', 'rapprocher_du_routeur')
+
+==============================================================================
+Q3 — Pourquoi ? (module d'explication)
+==============================================================================
+('Recommande', 'pc1', 'remplacer_chargeur')  <- R1
+    ('Suspecte', 'pc1', 'chargeur_defectueux')  <- A2
+        ('Suspecte', 'pc1', 'probleme_alimentation')  <- A1
+            ('Ordinateur', 'pc1')  (fait de la base)
+            ('AppuiSansReaction', 'pc1')  (fait de la base)
+            ('VoyantAlimEteint', 'pc1')  (fait de la base)
+        ('PriseTesteeOK', 'pc1')  (fait de la base)
+        ('VoyantChargeurEteint', 'pc1')  (fait de la base)
+    ('Remede', 'chargeur_defectueux', 'remplacer_chargeur')  (fait de la base)
+
+('Impacte', 'imprimante1', 'routeur_salle1')  <- D3
+    ('DependDe', 'imprimante1', 'routeur_salle1')  <- D2
+        ('ConnecteA', 'imprimante1', 'switch1')  (fait de la base)
+        ('DependDe', 'switch1', 'routeur_salle1')  <- D1
+            ('ConnecteA', 'switch1', 'routeur_salle1')  (fait de la base)
+    ('Suspecte', 'routeur_salle1', 'coupure_fai')  <- C2
+        ('Suspecte', 'routeur_salle1', 'panne_acces_internet')  <- C1
+            ('Routeur', 'routeur_salle1')  (fait de la base)
+            ('ConnecteA', 'pc5', 'routeur_salle1')  (fait de la base)
+            ('ConnecteA', 'pc6', 'routeur_salle1')  (fait de la base)
+            ('PingEchoue', 'pc5')  (fait de la base)
+            ('PingEchoue', 'pc6')  (fait de la base)
+        ('VoyantInternetRouge', 'routeur_salle1')  (fait de la base)
+
+==============================================================================
+Q4 — Appareils touchés par la coupure du fournisseur (règle récursive D2)
+==============================================================================
+   ('Impacte', 'imprimante1', 'routeur_salle1')
+   ('Impacte', 'pc5', 'routeur_salle1')
+   ('Impacte', 'pc6', 'routeur_salle1')
+   ('Impacte', 'switch1', 'routeur_salle1')
+
+==============================================================================
+Q5 — Équipements qui nécessitent un technicien
+==============================================================================
+   pc2
+
+==============================================================================
+CHAÎNAGE ARRIÈRE — arbre de preuve
+==============================================================================
+
+But : ('Recommande', 'pc1', 'Act') ?
+  Niveau  Sous-but   — comment on l'établit
+  0       ('Recommande', 'pc1', 'remplacer_chargeur')   — R1 s'applique
+  1         ('Suspecte', 'pc1', 'chargeur_defectueux')   — A2 s'applique
+  2           ('Suspecte', 'pc1', 'probleme_alimentation')   — A1 s'applique
+  3             ('Ordinateur', 'pc1')   — fait connu ✓
+  3             ('AppuiSansReaction', 'pc1')   — fait connu ✓
+  3             ('VoyantAlimEteint', 'pc1')   — fait connu ✓
+  2           ('PriseTesteeOK', 'pc1')   — fait connu ✓
+  2           ('VoyantChargeurEteint', 'pc1')   — fait connu ✓
+  1         ('Remede', 'chargeur_defectueux', 'remplacer_chargeur')   — fait connu ✓
+  Le but est démontré : ('Recommande', 'pc1', 'remplacer_chargeur')
+  Faits de la base consultés : 6 sur 49
+
+But : ('Impacte', 'imprimante1', 'routeur_salle1') ?
+  Niveau  Sous-but   — comment on l'établit
+  0       ('Impacte', 'imprimante1', 'routeur_salle1')   — D3 s'applique
+  1         ('DependDe', 'imprimante1', 'routeur_salle1')   — D2 s'applique
+  2           ('ConnecteA', 'imprimante1', 'switch1')   — fait connu ✓
+  2           ('DependDe', 'switch1', 'routeur_salle1')   — D1 s'applique
+  3             ('ConnecteA', 'switch1', 'routeur_salle1')   — fait connu ✓
+  1         ('Suspecte', 'routeur_salle1', 'coupure_fai')   — C2 s'applique
+  2           ('Suspecte', 'routeur_salle1', 'panne_acces_internet')   — C1 s'applique
+  3             ('Routeur', 'routeur_salle1')   — fait connu ✓
+  3             ('ConnecteA', 'pc5', 'routeur_salle1')   — fait connu ✓
+  3             ('ConnecteA', 'pc6', 'routeur_salle1')   — fait connu ✓
+  3             ('!=', 'pc5', 'pc6')   — comparaison ✓
+  3             ('PingEchoue', 'pc5')   — fait connu ✓
+  3             ('PingEchoue', 'pc6')   — fait connu ✓
+  2           ('VoyantInternetRouge', 'routeur_salle1')   — fait connu ✓
+  Le but est démontré : ('Impacte', 'imprimante1', 'routeur_salle1')
+  Faits de la base consultés : 8 sur 49
+
+But : ('Recommande', 'routeur_salle2', 'Act') ?
+  Échec : le but n'est pas déductible (ce qui ne veut pas dire qu'il est faux).
