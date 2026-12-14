@@ -22,6 +22,8 @@ Le système diagnostique les pannes d'un parc informatique (ordinateurs, routeur
 | Q4 | Quels équipements sont touchés par une coupure du fournisseur ? | D1–D3 (récursive) | `EquipementImpacte` | `04_Q4_…rq` |
 | Q5 | Faut-il un technicien ou le fournisseur d'accès ? | `Recommande(x, intervention_technicien)` | `BesoinIntervenant` | — |
 
+Dépôt GitHub : https://github.com/Sarah-dj/G6_KRR_diagnostic_pannes
+
 Rapport final : [`rapport/G6_Rapport_Final_KRR.pdf`](rapport/G6_Rapport_Final_KRR.pdf)
 
 ## Lancer le projet
