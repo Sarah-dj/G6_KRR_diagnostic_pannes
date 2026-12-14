@@ -1,0 +1,4 @@
+rdflib>=7
+owlrl>=6
+pyshacl>=0.25
+owlready2>=0.45
